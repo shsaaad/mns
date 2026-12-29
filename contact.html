@@ -236,6 +236,7 @@ p{margin:0}
   background:rgba(60,156,216,.1);border:1px solid rgba(60,156,216,.3);color:var(--teal-dk);font-weight:550;
 }
 .form-ok.show{display:block}
+.form-ok.bad{background:rgba(200,60,40,.08);border-color:rgba(200,60,40,.35);color:#9d2f1d}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .qr-img{aspect-ratio:1/1;border-radius:8px;background:#fff;overflow:hidden}
@@ -360,7 +361,13 @@ p{margin:0}
     </div>
 
     <div class="rv">
-      <form class="form" id="contactForm" novalidate>
+      <form class="form" id="contactForm" action="form.php" method="post" novalidate>
+        <input type="hidden" name="form_type" value="contact">
+        <input type="hidden" name="t" value="">
+        <div class="sr" aria-hidden="true">
+          <label for="cfWebsite">Leave this field empty</label>
+          <input type="text" id="cfWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
         <h3>Send us a message</h3>
         <div class="fgrid">
           <div class="field">
@@ -456,7 +463,31 @@ burger.addEventListener('click',()=>setNav(true));$('#mnavClose').addEventListen
 addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false);});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.1});$$('.rv').forEach(e=>io.observe(e));}else $$('.rv').forEach(e=>e.classList.add('in'));
 
-const cf=$('#contactForm');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const email=$('#fEmail'),ok=$('#formOk');if(!email.value||!email.checkValidity()){ok.textContent='Please enter a valid email address so we can reply.';ok.classList.add('show');email.focus();return;}ok.textContent='Thanks. This form isn\'t connected yet, so please call or email us directly.';ok.classList.add('show');});
+const cf=$('#contactForm');
+if(cf){
+  const tf=cf.querySelector('input[name=t]');
+  const stamp=()=>{ if(tf) tf.value=String(Date.now()); };
+  stamp();
+  cf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const ok=$('#formOk'), email=$('#fEmail'), btn=cf.querySelector('button[type=submit]');
+    const show=(m,good)=>{ ok.textContent=m; ok.classList.add('show'); ok.classList.toggle('bad',!good); };
+    if(!email.value||!email.checkValidity()){ show('Please enter a valid email address so we can reply.',false); email.focus(); return; }
+    btn.disabled=true; show('Sending\u2026',true);
+    try{
+      const res=await fetch(cf.getAttribute('action'),{method:'POST',body:new FormData(cf),
+        headers:{'Accept':'application/json','X-Requested-With':'fetch'}});
+      let data=null; try{ data=await res.json(); }catch(_){}
+      if(data&&typeof data.ok==='boolean'){
+        show(data.message,data.ok);
+        if(data.ok){ cf.reset(); stamp(); }
+      }else{
+        show('Sorry \u2014 the form could not be reached. Please email us directly.',false);
+      }
+    }catch(_){ show('Network problem \u2014 please try again, or email us directly.',false); }
+    finally{ btn.disabled=false; }
+  });
+}
 </script>
 </body>
 </html>

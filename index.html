@@ -793,7 +793,13 @@ p{margin:0}
         <p class="eyebrow on-dark">Newsletter</p>
         <h2>Join Our Mailing List</h2>
         <p>News on stock, export markets and the plant, sent by email.</p>
-        <form class="news-form" id="newsForm" novalidate>
+        <form class="news-form" id="newsForm" action="form.php" method="post" novalidate>
+        <input type="hidden" name="form_type" value="subscribe">
+        <input type="hidden" name="t" value="">
+        <div class="sr" aria-hidden="true">
+          <label for="nfWebsite">Leave this field empty</label>
+          <input type="text" id="nfWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
           <label for="newsEmail" class="sr">Email address</label>
           <input type="email" id="newsEmail" name="email" placeholder="Your email" required autocomplete="email">
           <button type="submit" class="btn btn-primary">
@@ -852,9 +858,15 @@ p{margin:0}
       <div class="ftr-connect">
         <h4>Newsletter</h4>
         <p>Updates from Mukhi Noordin and Sons by email.</p>
-        <form class="ftr-form" id="ftrForm" novalidate>
+        <form class="ftr-form" id="ftrForm" action="form.php" method="post" novalidate>
+        <input type="hidden" name="form_type" value="subscribe">
+        <input type="hidden" name="t" value="">
+        <div class="sr" aria-hidden="true">
+          <label for="ffWebsite">Leave this field empty</label>
+          <input type="text" id="ffWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
           <label for="ftrEmail" class="sr">Email address</label>
-          <input type="email" id="ftrEmail" placeholder="Your email" required autocomplete="email">
+          <input type="email" id="ftrEmail" name="email" placeholder="Your email" required autocomplete="email">
           <button type="submit">Subscribe</button>
         </form>
         <p class="news-note" id="ftrNote" style="color:rgba(255,255,255,.44)"></p>
@@ -1182,12 +1194,27 @@ addEventListener('keydown', e=>{
 
 /* forms (no backend yet) */
 function wireSignup(formId, inputId, noteId){
-  $(formId).addEventListener('submit', e=>{
+  const f = $(formId); if(!f) return;
+  const tf = f.querySelector('input[name=t]');
+  const stamp = ()=>{ if(tf) tf.value = String(Date.now()); };
+  stamp();
+  f.addEventListener('submit', async e=>{
     e.preventDefault();
-    const i = $(inputId), note = $(noteId);
+    const i = $(inputId), note = $(noteId), btn = f.querySelector('button');
     if(!i.value || !i.checkValidity()){ note.textContent = 'Please enter a valid email address.'; i.focus(); return; }
-    note.textContent = 'Thanks. Email sign-up isn\'t switched on yet, so please contact us directly for now.';
-    i.value = '';
+    btn.disabled = true; note.textContent = 'Sending\u2026';
+    try{
+      const res = await fetch(f.getAttribute('action'), {method:'POST', body:new FormData(f),
+        headers:{'Accept':'application/json','X-Requested-With':'fetch'}});
+      let data=null; try{ data = await res.json(); }catch(_){}
+      if(data && typeof data.ok === 'boolean'){
+        note.textContent = data.message;
+        if(data.ok){ i.value=''; stamp(); }
+      }else{
+        note.textContent = 'Sorry \u2014 sign-up could not be reached. Please email us directly.';
+      }
+    }catch(_){ note.textContent = 'Network problem \u2014 please try again.'; }
+    finally{ btn.disabled = false; }
   });
 }
 wireSignup('#newsForm', '#newsEmail', '#newsNote');
