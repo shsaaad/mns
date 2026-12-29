@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MNS Seafood — Website Redesign</title>
+<meta name="claude:search" content="A corporate website for a seafood processing and export company, covering its facility, quality standards, certifications and a filterable range of seventeen frozen fish, shrimp and prawn product lines. Visitors browse products, open a detail panel for each one, and send an enquiry through a contact form. Dark ocean-navy hero with teal and coral accents over light editorial sections. Also described as a seafood exporter site, frozen food B2B landing page, or food manufacturer company profile.">
+<meta name="description" content="MNS Seafood Private Limited — managed seafood processing and export from one of Pakistan's largest facilities. IQF and block-packed fish, shrimp and prawns, graded to export standard.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sora/index.css">
+<style>
+:root{
+  /* palette sampled from the MN Gold logo: black, white, blue ramp */
+  --abyss:#000000;        /* logo outer ring */
+  --deep:#103b55;
+  --sea:#1b5d84;
+  --steel:#417da5;        /* logo deep blue */
+  --teal:#3c9cd8;         /* logo primary blue */
+  --teal-dk:#1f6f9f;      /* accessible on white */
+  --coral:#3c9cd8;        /* CTA = logo primary blue */
+  --coral-dk:#2b86c4;
+  --ice:#dceffb;          /* logo palest blue */
+  --foam:#f3f9fd;
+  --paper:#ffffff;
+  --ink:#06202e;
+  --muted:#58748a;
+  --line:rgba(16,59,85,.14);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(16,59,85,.06);
+  --shadow:0 4px 12px rgba(16,59,85,.09),0 16px 40px rgba(16,59,85,.09);
+  --shadow-lg:0 8px 24px rgba(16,59,85,.13),0 32px 72px rgba(16,59,85,.15);
+  --r:14px;
+  --r-lg:22px;
+  --maxw:1240px;
+  --display:'Sora Variable','Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter Variable','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:600}
+p{margin:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.eyebrow{
+  font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--teal-dk);display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);border-radius:2px;flex:none}
+.eyebrow.on-dark{color:var(--teal)}
+.sect{padding:clamp(72px,11vw,132px) 0}
+.sect-title{font-size:clamp(30px,4.6vw,52px);margin-top:18px}
+.lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin-top:20px;line-height:1.6}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;border-radius:100px;font-weight:650;font-size:15px;letter-spacing:.01em;
+  transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,background .22s,color .22s;
+  white-space:nowrap;
+}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .22s}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(60,156,216,.32)}
+.btn-primary:hover{background:var(--coral-dk);box-shadow:0 12px 30px rgba(60,156,216,.42)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-dark:hover{background:var(--abyss)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:90;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.hdr-in{display:flex;align-items:center;gap:28px;height:76px}
+.hdr.stuck{background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 var(--line),var(--shadow-sm)}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;flex:none}
+.brand-mark{height:48px;width:auto;flex:none;display:block}
+@media (max-width:620px){.brand-mark{height:40px}}
+.brand-txt{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;color:#fff;transition:color .3s}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px;transition:color .3s}
+.hdr.stuck .brand-name{color:var(--ink)}
+.hdr.stuck .brand-sub{color:var(--muted)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{
+  padding:9px 15px;border-radius:9px;font-size:14.5px;font-weight:550;
+  color:rgba(255,255,255,.82);transition:color .2s,background .2s;
+}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.hdr.stuck .nav a{color:var(--muted)}
+.hdr.stuck .nav a:hover{color:var(--ink);background:var(--ice)}
+.hdr-cta{display:flex;align-items:center;gap:12px;flex:none}
+.hdr-cta .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;width:42px;height:42px;border-radius:10px;place-items:center;color:#fff}
+.hdr.stuck .burger{color:var(--ink)}
+.burger svg{width:24px;height:24px}
+
+.mnav{
+  position:fixed;inset:0;z-index:100;background:var(--abyss);display:flex;flex-direction:column;
+  padding:22px clamp(20px,5vw,40px) 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+}
+.mnav.open{opacity:1;visibility:visible}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;height:54px;margin-bottom:28px}
+.mnav-close{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08)}
+.mnav-close svg{width:22px;height:22px}
+.mnav nav{display:flex;flex-direction:column;gap:2px}
+.mnav nav a{
+  font-family:var(--display);font-size:clamp(26px,7vw,38px);font-weight:600;color:#fff;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);letter-spacing:-.02em;
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--abyss);color:#fff;overflow:hidden;padding:clamp(140px,19vw,200px) 0 0}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .slot{position:absolute;inset:0;border-radius:0;opacity:.3;z-index:0}
+.hero-bg canvas,.hero-bg video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;
+}
+.hero-bg video{opacity:0;transition:opacity .9s ease}
+.hero-bg video.ready{opacity:1}
+.hero-bg::after{
+  z-index:1;
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(0,8,14,.88) 0%,rgba(0,8,14,.70) 36%,rgba(0,8,14,.22) 68%,rgba(0,8,14,.06) 100%),
+    linear-gradient(180deg,rgba(0,8,14,.38) 0%,rgba(0,8,14,0) 26%,rgba(0,8,14,0) 58%,var(--abyss) 100%);
+}
+.hero-in{position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(38px,7.2vw,86px);font-weight:620;letter-spacing:-.035em;max-width:17ch;margin-top:22px;
+}
+.hero h1 em{font-style:normal;color:var(--teal);display:block}
+.hero-lede{font-size:clamp(17px,2vw,21px);color:rgba(255,255,255,.74);max-width:58ch;margin-top:26px;line-height:1.6}
+.hero-acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+
+.trust{margin-top:clamp(56px,8vw,88px);border-top:1px solid rgba(255,255,255,.13);padding:30px 0 clamp(40px,6vw,60px)}
+.trust-head{
+  font-family:var(--display);font-size:clamp(17px,2.1vw,23px);font-weight:600;
+  color:#fff;letter-spacing:-.02em;
+}
+.trust-head strong{color:var(--teal);font-weight:700}
+
+.marquee{
+  position:relative;overflow:hidden;margin-top:24px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:flagslide 52s linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+@keyframes flagslide{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+.flag-group{display:flex;gap:14px}
+.flag{
+  display:flex;align-items:center;gap:11px;padding:10px 17px;border-radius:100px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  white-space:nowrap;flex:none;transition:background .22s,border-color .22s;
+}
+.flag:hover{background:rgba(255,255,255,.11);border-color:rgba(60,156,216,.5)}
+.flag img{
+  width:30px;height:22px;border-radius:3px;object-fit:cover;flex:none;
+  box-shadow:0 1px 4px rgba(0,0,0,.45);background:rgba(255,255,255,.1);
+}
+.flag span{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85)}
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  .flag-group{flex-wrap:wrap}
+}
+
+/* ---------- image slots ---------- */
+.slot{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--deep);
+  display:grid;place-items:center;isolation:isolate;
+}
+.slot::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(130% 100% at 20% 10%,rgba(60,156,216,.3),transparent 55%),
+    radial-gradient(110% 110% at 90% 90%,rgba(65,125,165,.6),transparent 60%),
+    linear-gradient(145deg,#1b5d84,#103b55);
+  background-color:#103b55;
+}
+.slot::after{
+  content:"";position:absolute;inset:0;z-index:1;opacity:.5;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 11px);
+}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3}
+.slot-note{position:relative;z-index:2;text-align:center;padding:26px;max-width:30ch}
+.slot-note svg{width:30px;height:30px;color:rgba(255,255,255,.42);margin:0 auto 12px}
+.slot-note b{
+  display:block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.62);
+}
+.slot-note code{
+  display:inline-block;margin-top:9px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--teal);background:rgba(60,156,216,.12);padding:4px 10px;border-radius:6px;
+  border:1px solid rgba(60,156,216,.24);word-break:break-all;line-height:1.5;
+}
+.slot[hidden]{display:none}
+.slot.filled .slot-note{display:none}
+.slot.filled::after{display:none}
+
+/* ---------- intro ---------- */
+.intro{background:var(--foam);border-bottom:1px solid var(--line)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,76px);align-items:center}
+
+/* ---------- capability cards ---------- */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:22px;margin-top:52px}
+.cap{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px 32px;
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,border-color .28s;position:relative;overflow:hidden;
+}
+.cap::before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),var(--steel));
+  transform:scaleX(0);transform-origin:left;transition:transform .34s cubic-bezier(.2,.8,.3,1);
+}
+.cap:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.cap:hover::before{transform:scaleX(1)}
+.cap-ico{
+  width:50px;height:50px;border-radius:13px;display:grid;place-items:center;margin-bottom:20px;
+  background:linear-gradient(145deg,rgba(60,156,216,.16),rgba(65,125,165,.1));color:var(--teal-dk);
+}
+.cap-ico svg{width:25px;height:25px}
+.cap h3{font-size:20px;margin-bottom:11px}
+.cap p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.cap ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.cap li{font-size:14.5px;color:var(--muted);padding-left:24px;position:relative;line-height:1.5}
+.cap li::before{
+  content:"";position:absolute;left:0;top:8px;width:13px;height:13px;border-radius:50%;
+  background:rgba(60,156,216,.16);box-shadow:inset 0 0 0 1px rgba(60,156,216,.4);
+}
+.cap li::after{
+  content:"";position:absolute;left:4.5px;top:11.5px;width:4px;height:4px;border-radius:50%;background:var(--teal-dk);
+}
+
+/* ---------- three feature blocks ---------- */
+.blocks-band{background:linear-gradient(180deg,#1b5d84 0%,#143f5c 100%);position:relative;overflow:hidden}
+.blocks-band::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(72% 80% at 50% -12%,rgba(60,156,216,.30),transparent 62%);
+}
+.blocks-band .wrap{position:relative;z-index:1}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.block{
+  background:rgba(3,24,39,.34);border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r-lg);padding:clamp(30px,3.6vw,44px) clamp(22px,2.6vw,32px);
+  text-align:center;
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),background .28s,border-color .28s;
+}
+.block:hover{transform:translateY(-5px);background:rgba(3,24,39,.48);border-color:rgba(108,180,228,.5)}
+.block-ico{
+  width:56px;height:56px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#fff;
+}
+.block-ico svg{width:26px;height:26px}
+.block h3{font-size:clamp(18px,2vw,21px);color:#fff;margin-bottom:12px}
+.block p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.62}
+
+/* ---------- dark band ---------- */
+.band{background:var(--abyss);color:#fff;position:relative;overflow:hidden}
+.band::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(90% 70% at 85% 20%,rgba(60,156,216,.16),transparent 60%);
+}
+.band .wrap{position:relative;z-index:1}
+.band .sect-title{color:#fff}
+.band .lede{color:rgba(255,255,255,.68)}
+.band .cap{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12)}
+.band .cap:hover{background:rgba(255,255,255,.075);box-shadow:none;transform:translateY(-5px)}
+.band .cap h3{color:#fff}
+.band .cap p,.band .cap li{color:rgba(255,255,255,.64)}
+.band .cap-ico{background:rgba(60,156,216,.16);color:var(--teal)}
+#facility .caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#facility .cap{padding:clamp(30px,3.4vw,42px) clamp(26px,3vw,38px)}
+@media (max-width:720px){#facility .caps{grid-template-columns:1fr}}
+
+/* ---------- products ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:38px}
+.filter{
+  padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;
+  border:1.5px solid var(--line);color:var(--muted);background:var(--paper);transition:all .22s;
+}
+.filter:hover{border-color:var(--teal);color:var(--teal-dk)}
+.filter[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.filter small{opacity:.55;margin-left:6px;font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:24px;margin-top:38px}
+.card{
+  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--paper);
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,border-color .28s;
+  text-align:left;width:100%;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.card-media{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--deep)}
+.card-media .slot{position:absolute;inset:0;border-radius:0;height:100%}
+.card-media .slot-note{padding:18px}
+.card-media .slot-note svg{width:24px;height:24px;margin-bottom:9px}
+.card-media .slot-note code{font-size:10.5px;padding:3px 8px}
+.card-tag{
+  position:absolute;top:13px;left:13px;z-index:5;font-size:10px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;padding:6px 11px;border-radius:100px;color:#fff;
+  background:rgba(4,19,28,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);
+}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:18px;letter-spacing:-.02em}
+.card-link{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13.5px;
+  font-weight:650;color:var(--teal-dk);
+}
+.card-link svg{width:15px;height:15px;transition:transform .22s}
+.card:hover .card-link svg{transform:translateX(4px)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:64px 20px;color:var(--muted);
+  border:1.5px dashed var(--line);border-radius:var(--r-lg);
+}
+
+/* ---------- certifications ---------- */
+.cert-intro{max-width:none}
+.certs{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(28px,4vw,54px);margin-top:clamp(40px,5vw,64px);
+}
+.cert{text-align:left}
+.cert-logo{
+  min-height:clamp(118px,13vw,156px);display:flex;align-items:center;justify-content:center;
+  margin-bottom:26px;
+}
+.cert-logo img{
+  max-height:clamp(118px,13vw,156px);max-width:100%;width:auto;height:auto;object-fit:contain;
+  transition:transform .3s cubic-bezier(.2,.8,.3,1);
+}
+.cert:hover .cert-logo img{transform:scale(1.05)}
+.cert h3{
+  font-size:clamp(18px,2.1vw,22px);color:var(--steel);text-transform:uppercase;
+  line-height:1.25;margin-bottom:16px;letter-spacing:-.005em;
+}
+.cert h3 em{font-style:italic;font-weight:700;color:var(--teal-dk)}
+.cert ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cert li{position:relative;padding-left:20px;font-size:14.5px;color:var(--muted);line-height:1.55}
+.cert li::before{
+  content:"";position:absolute;left:3px;top:8px;width:6px;height:6px;
+  border-radius:50%;background:var(--teal);
+}
+
+/* ---------- newsletter ---------- */
+.news{
+  background:linear-gradient(135deg,var(--deep),var(--abyss) 70%);color:#fff;
+  border-radius:var(--r-lg);padding:clamp(38px,6vw,64px);position:relative;overflow:hidden;
+}
+.news::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(80% 110% at 90% 10%,rgba(60,156,216,.2),transparent 60%);
+}
+.news-in{position:relative;z-index:1;max-width:620px}
+.news h2{font-size:clamp(26px,3.6vw,38px);color:#fff;margin-top:18px}
+.news p{color:rgba(255,255,255,.7);margin-top:16px;font-size:16.5px}
+.news-form{display:flex;gap:11px;margin-top:30px;flex-wrap:wrap}
+.news-form input{
+  flex:1;min-width:230px;padding:15px 20px;border-radius:100px;font:inherit;font-size:15px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;
+  transition:border-color .22s,background .22s;
+}
+.news-form input::placeholder{color:rgba(255,255,255,.45)}
+.news-form input:focus{outline:none;border-color:var(--teal);background:rgba(255,255,255,.14)}
+.news-note{font-size:13px;color:rgba(255,255,255,.44);margin-top:16px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5.5vw,64px)}
+.ccards{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.ccard{
+  display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--paper);transition:border-color .22s,box-shadow .22s;
+}
+.ccard:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+.ccard-ico{
+  width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(60,156,216,.16),rgba(65,125,165,.1));color:var(--teal-dk);
+}
+.ccard-ico svg{width:21px;height:21px}
+.ccard-lbl{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.ccard-val{font-size:16px;font-weight:600;color:var(--ink);margin-top:5px;word-break:break-word;line-height:1.4}
+.ccard-val span{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:3px}
+
+.qr-row{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.qr{
+  width:132px;flex:none;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--paper);padding:12px;text-align:center;
+}
+.qr .slot{aspect-ratio:1/1;border-radius:8px}
+.qr .slot-note{padding:10px}
+.qr .slot-note svg{width:20px;height:20px;margin-bottom:6px}
+.qr .slot-note b{font-size:9px}
+.qr .slot-note code{font-size:9px;padding:2px 6px;margin-top:6px}
+.qr-cap{font-size:11.5px;color:var(--muted);margin-top:9px;font-weight:600}
+
+.form{background:var(--foam);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(26px,4vw,40px)}
+.form h3{font-size:22px;margin-bottom:8px}
+.form > p{font-size:15px;color:var(--muted);margin-bottom:26px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:650;color:var(--ink)}
+.field label i{color:var(--coral);font-style:normal}
+.field input,.field textarea{
+  padding:13px 16px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);
+  font:inherit;font-size:15px;color:var(--ink);transition:border-color .22s,box-shadow .22s;width:100%;
+}
+.field textarea{resize:vertical;min-height:118px}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(60,156,216,.13);
+}
+.form .btn{margin-top:22px;width:100%}
+.form-ok{
+  display:none;margin-top:18px;padding:14px 18px;border-radius:11px;font-size:14.5px;
+  background:rgba(60,156,216,.1);border:1px solid rgba(60,156,216,.3);color:var(--teal-dk);font-weight:550;
+}
+.form-ok.show{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--abyss);color:#fff;padding:clamp(56px,8vw,84px) 0 0}
+.ftr-grid{display:grid;grid-template-columns:1.6fr 1fr 1.3fr;gap:clamp(28px,4.5vw,56px);padding-bottom:52px}
+.ftr .brand-name,.ftr .brand-sub{color:#fff}
+.ftr .brand-sub{color:rgba(255,255,255,.5)}
+.ftr-about{color:rgba(255,255,255,.58);font-size:15px;margin-top:20px;max-width:38ch;line-height:1.65}
+.ftr h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.44);margin-bottom:18px}
+.ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.ftr ul a{font-size:15px;color:rgba(255,255,255,.72);transition:color .2s}
+.ftr ul a:hover{color:var(--teal)}
+.ftr-connect p{color:rgba(255,255,255,.58);font-size:15px;margin-bottom:16px}
+.ftr-form{display:flex;gap:9px;flex-wrap:wrap}
+.ftr-form input{
+  flex:1;min-width:170px;padding:12px 16px;border-radius:100px;font:inherit;font-size:14px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);color:#fff;
+}
+.ftr-form input::placeholder{color:rgba(255,255,255,.4)}
+.ftr-form input:focus{outline:none;border-color:var(--teal)}
+.ftr-form button{
+  padding:12px 22px;border-radius:100px;background:var(--teal);color:var(--abyss);
+  font-weight:700;font-size:14px;transition:background .2s;
+}
+.ftr-form button:hover{background:#fff}
+.social{display:flex;gap:10px;margin-top:24px}
+.social a{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.72);transition:all .22s;
+}
+.social a:hover{background:var(--teal);border-color:var(--teal);color:var(--abyss);transform:translateY(-2px)}
+.social svg{width:19px;height:19px}
+.ftr-btm{
+  border-top:1px solid rgba(255,255,255,.1);padding:26px 0;display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.44);
+}
+.ftr-btm a:hover{color:var(--teal)}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;
+  background:rgba(4,19,28,.74);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{
+  background:var(--paper);border-radius:var(--r-lg);max-width:900px;width:100%;
+  max-height:88vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;
+  transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+}
+.modal.open .modal-box{transform:none}
+.modal-media{position:relative;min-height:300px;background:var(--deep)}
+.modal-media .slot{position:absolute;inset:0;border-radius:0;height:100%}
+.modal-body{padding:clamp(26px,4vw,40px);position:relative}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:10px;
+  display:grid;place-items:center;background:var(--ice);color:var(--ink);transition:background .2s;
+}
+.modal-close:hover{background:var(--line)}
+.modal-close svg{width:19px;height:19px}
+.modal-body .card-tag{position:static;display:inline-block;background:var(--ice);color:var(--steel);border-color:var(--line)}
+.modal-body h3{font-size:clamp(24px,3.4vw,32px);margin:16px 0 14px}
+.modal-body p{color:var(--muted);font-size:16px;line-height:1.65}
+.modal-body .btn{margin-top:26px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.3,1),transform .7s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .nav,.hdr-cta .btn{display:none}
+  .burger{display:grid}
+  .intro-grid,.contact-grid,.modal-box{grid-template-columns:1fr}
+  .certs{grid-template-columns:1fr;gap:38px}
+  .blocks{grid-template-columns:1fr;gap:18px}
+  .ftr-grid{grid-template-columns:1fr 1fr}
+  .modal-media{min-height:240px;aspect-ratio:16/10}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .fgrid,.ftr-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+  .card-body{padding:16px}
+  .card-body h3{font-size:16px}
+  .hero-acts .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="MNS Seafood home">
+      <img class="brand-mark" src="img/logo.png" alt="MN Gold" width="560" height="306">
+      <span class="brand-txt">
+        <span class="brand-name">MNS Seafood</span>
+        <span class="brand-sub">Private Limited</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="products.html">Products</a>
+      <a href="facility.html">Facility</a>
+      <a href="#about">About Us</a>
+      <a href="certifications.html">Certifications</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="#contact" class="btn btn-primary">
+        Get in Touch
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap mnav-top" style="padding:0">
+    <span class="brand-name">Menu</span>
+    <button class="mnav-close" id="mnavClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="products.html">Products</a>
+    <a href="facility.html">Facility</a>
+    <a href="#about">About Us</a>
+    <a href="certifications.html">Certifications</a>
+    <a href="#contact">Get in Touch</a>
+  </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <canvas id="heroCanvas"></canvas>
+    <video id="heroVideo" muted loop playsinline preload="auto" tabindex="-1"></video>
+    <div class="slot" data-slot="hero" hidden><div class="slot-note"></div></div>
+  </div>
+  <div class="wrap hero-in">
+    <p class="eyebrow on-dark">Seafood Processing &amp; Export · Pakistan</p>
+    <h1>Pakistan's Premier Seafood <em>to the World.</em></h1>
+    <p class="hero-lede">
+      Processing, freezing and sustainable sourcing, delivered to export standard.
+    </p>
+    <div class="hero-acts">
+      <a href="#contact" class="btn btn-primary">
+        Get in Touch
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#products" class="btn btn-ghost">View Products</a>
+    </div>
+
+    <div class="trust">
+      <p class="trust-head">Serving <strong>100+</strong> Happy Clients Across the World!</p>
+      <div class="marquee" id="flagStrip">
+        <div class="marquee-track" id="flagTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sect intro" id="about">
+  <div class="wrap intro-grid">
+    <div class="rv">
+      <p class="eyebrow">About us</p>
+      <h2 class="sect-title">Excellence in Global Seafood Export</h2>
+      <p class="lede">
+        MNS Seafood Private Limited was founded in 2025 as a managed processing and export
+        company, operating one of Pakistan's largest seafood facilities.
+      </p>
+    </div>
+    <div class="rv">
+      <div class="slot" style="aspect-ratio:3/2;box-shadow:var(--shadow-lg)" data-slot="processing-seafood">
+        <div class="slot-note"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THREE FEATURE BLOCKS ============ -->
+<section class="sect blocks-band">
+  <div class="wrap">
+    <div class="blocks">
+
+      <article class="block rv">
+        <div class="block-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.2 7 19.8 17M19.8 7 4.2 17"/><path d="m9.5 3.8 2.5 2 2.5-2M9.5 20.2l2.5-2 2.5 2"/></svg>
+        </div>
+        <h3>2 Years of Shelf Life</h3>
+        <p>Thanks to our advanced flash-freezing technology and reliable cold-chain logistics.</p>
+      </article>
+
+      <article class="block rv">
+        <div class="block-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5 12 3.5 3 8.5v7l9 5 9-5v-7Z"/><path d="m3 8.5 9 5 9-5M12 13.5v7"/></svg>
+        </div>
+        <h3>Customised Packaging</h3>
+        <p>Flexible options tailored to buyer requirements, including IQF (Individually Quick Frozen) and Block Packing.</p>
+      </article>
+
+      <article class="block rv">
+        <div class="block-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m15 17.5 2 2 4-4"/></svg>
+        </div>
+        <h3>Graded by Industry Experts</h3>
+        <p>To ensure uniform counts per carton and consistent sizing for products like Indian Mackerel and Ladyfish.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="sect" id="products" style="background:var(--foam);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="rv" style="max-width:660px">
+      <p class="eyebrow">Product range</p>
+      <h2 class="sect-title">Our Products</h2>
+    </div>
+
+    <div class="filters rv" role="group" aria-label="Filter products by category">
+      <button class="filter" data-cat="all" aria-pressed="true">All <small id="cAll"></small></button>
+      <button class="filter" data-cat="FISH" aria-pressed="false">Fish <small id="cFISH"></small></button>
+      <button class="filter" data-cat="SHRIMP" aria-pressed="false">Shrimp <small id="cSHRIMP"></small></button>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="products.html" class="btn btn-dark">View all products
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACILITY ============ -->
+<section class="sect band" id="facility">
+  <div class="wrap">
+    <div class="rv" style="max-width:720px">
+      <p class="eyebrow on-dark">Our facility</p>
+      <h2 class="sect-title">A state-of-the-art facility built for export-grade production.</h2>
+    </div>
+    <div class="caps">
+      <article class="cap rv">
+        <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0Z"/><path d="M12 17.5v-6"/></svg></div>
+        <h3>Temperature Control</h3>
+        <ul>
+          <li>Temperature-controlled processing areas</li>
+          <li>Stainless-steel equipment</li>
+          <li>Integrated cold-chain management</li>
+        </ul>
+      </article>
+      <article class="cap rv">
+        <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 17v2M18 17v2M6 5v2M18 5v2M10 11h4"/></svg></div>
+        <h3>Processing &amp; Handling</h3>
+        <ul>
+          <li>Automated grading and sorting</li>
+          <li>Fish cleaning and washing lines</li>
+          <li>Conveyor handling</li>
+          <li>Precision weighing and packaging</li>
+        </ul>
+      </article>
+      <article class="cap rv">
+        <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.4-5h13.2L21 9M12 4v5M8 14h8"/></svg></div>
+        <h3>Cold Storage &amp; Logistics Infrastructure</h3>
+        <ul>
+          <li>High-capacity chambers</li>
+          <li>Multiple temperature zones</li>
+          <li>Continuous monitoring</li>
+          <li>Dedicated loading areas</li>
+        </ul>
+      </article>
+      <article class="cap rv">
+        <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></div>
+        <h3>Hygiene &amp; Quality Control Station</h3>
+        <ul>
+          <li>Water treatment and filtration</li>
+          <li>Ice production</li>
+          <li>Effluent Treatment Plant (ETP)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section class="sect" id="certifications">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Compliance</p>
+      <h2 class="sect-title">Certifications &amp; Compliance</h2>
+      <p class="lede cert-intro">
+        Our products meet the highest standards of quality and safety. We are certified Halal,
+        ensuring compliance with Islamic dietary requirements. Our HACCP certification
+        demonstrates our commitment to food safety and hazard analysis at every stage of
+        production. Additionally, we hold approval from the Marine Department of Pakistan,
+        confirming our adherence to maritime and seafood industry regulations and best practices.
+      </p>
+    </div>
+
+    <div class="certs">
+      <article class="cert rv">
+        <div class="cert-logo">
+          <img src="img/certs/halal.webp" alt="100% Halal Food certified seal" width="440" height="440">
+        </div>
+        <h3><em>Halal</em> Certified</h3>
+        <ul>
+          <li>Certified according to recognized Halal standards</li>
+          <li>Ensures compliance with Islamic dietary requirements</li>
+          <li>Suitable for Halal-sensitive international and domestic markets</li>
+        </ul>
+      </article>
+
+      <article class="cert rv">
+        <div class="cert-logo">
+          <img src="img/certs/haccp.webp" alt="HACCP Food Safety System Certified seal" width="439" height="440">
+        </div>
+        <h3><em>HACCP</em> Certified</h3>
+        <ul>
+          <li>Hazard Analysis &amp; Critical Control Points</li>
+          <li>Fully implemented food safety management system</li>
+          <li>Controls biological, chemical, and physical hazards</li>
+          <li>Applied across sourcing, processing, packing, and storage</li>
+        </ul>
+      </article>
+
+      <article class="cert rv">
+        <div class="cert-logo">
+          <img src="img/certs/marine.webp" alt="Emblem of the Government of Pakistan" width="434" height="440">
+        </div>
+        <h3>Approved by Marine Dprt. of Pakistan</h3>
+        <ul>
+          <li>Facility approved and regulated by the Marine Fisheries Department, Government of Pakistan</li>
+          <li>Compliant with national seafood processing and export regulations</li>
+          <li>Subject to regular inspections and monitoring</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="sect" style="padding-top:0">
+  <div class="wrap">
+    <div class="news rv">
+      <div class="news-in">
+        <p class="eyebrow on-dark">Stay Connected</p>
+        <h2>Get to Know More</h2>
+        <p>Updates on availability, export market insights and facility news.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <label for="newsEmail" class="sr">Email address</label>
+          <input type="email" id="newsEmail" name="email" placeholder="Your email" required autocomplete="email">
+          <button type="submit" class="btn btn-primary">
+            Subscribe
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p class="news-note" id="newsNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sect" id="contact" style="background:var(--foam);border-top:1px solid var(--line)">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="sect-title">Contact Us</h2>
+      <p class="lede">
+        For inquiries, orders or product details, contact MNS Seafood using the information
+        below. Our team will respond promptly.
+      </p>
+      <div class="ccards">
+        <a class="ccard" href="tel:+923002640416">
+          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <span><span class="ccard-lbl">Phone</span><span class="ccard-val">+92 300 2640416</span></span>
+        </a>
+        <a class="ccard" href="mailto:info@mnsseafood.com">
+          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+          <span><span class="ccard-lbl">Email</span><span class="ccard-val">info@mnsseafood.com<span>nabeellassi@mnsseafood.com</span></span></span>
+        </a>
+      </div>
+      <div class="qr-row">
+        <div class="qr">
+          <div class="slot" data-slot="qr-1" style="background:#fff"><div class="slot-note"></div></div>
+          <p class="qr-cap">WhatsApp</p>
+        </div>
+        <div class="qr">
+          <div class="slot" data-slot="qr-2" style="background:#fff"><div class="slot-note"></div></div>
+          <p class="qr-cap">WeChat</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv">
+      <form class="form" id="contactForm" novalidate>
+        <h3>Send us a message</h3>
+        <div class="fgrid">
+          <div class="field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" name="name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="fEmail">Email <i aria-hidden="true">*</i><span class="sr">required</span></label>
+            <input type="email" id="fEmail" name="email" required autocomplete="email">
+          </div>
+          <div class="field full">
+            <label for="fPhone">Phone</label>
+            <input type="tel" id="fPhone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label for="fMsg">Comment</label>
+            <textarea id="fMsg" name="comment"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark">
+          Submit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="form-ok" id="formOk" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <div class="brand">
+          <img class="brand-mark" src="img/logo.png" alt="MN Gold" width="560" height="306">
+          <span class="brand-txt">
+            <span class="brand-name">MNS Seafood</span>
+            <span class="brand-sub">Private Limited</span>
+          </span>
+        </div>
+        <p class="ftr-about">
+          Managed seafood processing and export from one of Pakistan's largest facilities.
+        </p>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/mns-seafood-pvt-ltd" target="_blank" rel="noopener noreferrer" aria-label="MNS Seafood on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.3 8.65 22 11 22 14.2V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4V9Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="facility.html">Our Facility</a></li>
+          <li><a href="certifications.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="ftr-connect">
+        <h4>Let's connect globally</h4>
+        <p>Subscribe for updates from MNS Seafood.</p>
+        <form class="ftr-form" id="ftrForm" novalidate>
+          <label for="ftrEmail" class="sr">Email address</label>
+          <input type="email" id="ftrEmail" placeholder="Your email" required autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-note" id="ftrNote" style="color:rgba(255,255,255,.44)"></p>
+      </div>
+    </div>
+    <div class="ftr-btm">
+      <span>© 2026 MNS Seafood</span>
+      <span><a href="#top">Privacy policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-media"><div class="slot" id="modalSlot"><div class="slot-note"></div></div></div>
+    <div class="modal-body">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="card-tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <a href="#contact" class="btn btn-primary" id="modalCta">
+        Get in Touch
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   ASSET MAP — the client's own image files go here.
+
+   IMPORTANT: this page runs in a sandboxed frame that BLOCKS remote
+   images. A hotlinked https:// URL will silently fail to load. Images
+   must ship as the page's own files and be referenced by RELATIVE path,
+   e.g. "img/tiger-shrimp.webp".
+
+   Any key left empty renders a labelled placeholder slot instead, so the
+   layout stays intact until assets land. Product keys use the product `id`.
+   ======================================================================= */
+const ASSETS = {
+  /* Hero background. Priority: heroVideo > hero (still) > animated canvas fallback.
+     heroVideo must be a RELATIVE path to a file published with this page,
+     e.g. "video/hero.mp4" — remote URLs are blocked. Use H.264 MP4, muted,
+     ~8-15s seamless loop, 1920x1080, under ~6 MB. Set "hero" too: it is used
+     as the poster frame while the video buffers. */
+  "heroVideo": "",
+  "hero": "",
+  "processing-seafood": "img/processing-floor.webp",
+  "qr-1": "img/qr/whatsapp.png",
+  "qr-2": "img/qr/wechat.png",
+  "leather-jacket-fish": "img/products/leather-jacket-fish.webp",
+  "ribbon-fish": "img/products/ribbon-fish.webp",
+  "croaker-fish": "img/products/croaker-fish.webp",
+  "sole-fish": "img/products/sole-fish.webp",
+  "white-shrimp": "img/products/white-shrimp.webp",
+  "tiger-shrimp": "img/products/tiger-shrimp.webp",
+  "pangasius": "img/products/pangasius.webp",
+  "sardine-fish": "img/products/sardine-fish.webp"
+};
+
+/* =======================================================================
+   PRODUCTS — the 8 lines shown on the homepage
+   ======================================================================= */
+const PRODUCTS = [
+  {id:"leather-jacket-fish", name:"Leather Jacket Fish", cat:"FISH",
+   desc:"Frozen, ready-to-cook fish with a firm texture and mild flavour, used in Asian seafood cuisine. Suited to frying, grilling and foodservice."},
+  {id:"ribbon-fish", name:"Ribbon Fish", cat:"FISH",
+   desc:"Frozen fish with a long, slender body and soft texture, used in Asian and export seafood."},
+  {id:"croaker-fish", name:"Croaker Fish", cat:"FISH",
+   desc:"Frozen fish with mild flavour and firm texture, popular in Asian and export markets. Suited to frying, grilling and steaming."},
+  {id:"sole-fish", name:"Sole Fish", cat:"FISH",
+   desc:"Frozen fish with delicate flavour and fine white flesh. Available boneless, skin-on or skin-off."},
+  {id:"white-shrimp", name:"White Shrimp", cat:"SHRIMP",
+   desc:"Frozen shrimp with mild, sweet flavour and firm texture. Suited to grilling, frying and steaming."},
+  {id:"tiger-shrimp", name:"Tiger Shrimp", cat:"SHRIMP",
+   desc:"Frozen shrimp with a striped shell, firm texture and sweet flavour. Suited to premium restaurant dishes."},
+  {id:"pangasius", name:"Pangasius", cat:"FISH",
+   desc:"Frozen fish with mild flavour and soft white flesh. Boneless fillets available."},
+  {id:"sardine-fish", name:"Sardine Fish", cat:"FISH",
+   desc:"Small, oily frozen fish with rich flavour, high in protein and omega-3s. Suited to canning."}
+];
+
+/* ---------- helpers ---------- */
+const $  = (s,c)=> (c||document).querySelector(s);
+const $$ = (s,c)=> Array.from((c||document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function slotMarkup(key,label){
+  const src = ASSETS[key];
+  if(src) return `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">`;
+  return `<div class="slot-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+      <b>Image slot</b>
+      <code>ASSETS["${esc(key)}"]</code>
+    </div>`;
+}
+/* descriptive alt text per slot; falls back to the key when absent */
+const ALTS = {
+  "processing-seafood":"Workers in hairnets, aprons and gloves filleting fish and sorting shellfish on stainless-steel tables in the MNS Seafood processing hall",
+  "qr-1":"WhatsApp QR code to contact MNS Seafood",
+  "qr-2":"WeChat QR code to contact MNS Seafood"
+};
+function paintSlot(el){
+  const key = el.dataset.slot;
+  if(!key) return;
+  el.innerHTML = slotMarkup(key, ALTS[key] || key.replace(/-/g,' '));
+  if(ASSETS[key]) el.classList.add('filled');
+}
+
+/* ---------- header scroll ---------- */
+const hdr = $('#hdr');
+const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 40);
+onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- mobile nav ---------- */
+const mnav = $('#mnav'), burger = $('#burger');
+const setNav = open => {
+  mnav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', ()=>setNav(true));
+$('#mnavClose').addEventListener('click', ()=>setNav(false));
+$$('#mnav nav a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
+
+/* ---------- static slots ---------- */
+$$('.slot[data-slot]').forEach(paintSlot);
+
+/* ---------- hero background: video > still image > animated canvas ---------- */
+(function(){
+  const cv = $('#heroCanvas'), vid = $('#heroVideo'), slot = $('.hero-bg .slot');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if(ASSETS.hero){                       // still doubles as the video poster
+    slot.hidden = false;
+    slot.classList.add('filled');
+    slot.innerHTML = slotMarkup('hero','');
+    vid.setAttribute('poster', ASSETS.hero);
+  }
+
+  if(ASSETS.heroVideo){                  // a real clip wins
+    cv.remove();
+    vid.src = ASSETS.heroVideo;
+    vid.addEventListener('loadeddata', ()=>vid.classList.add('ready'), {once:true});
+    vid.addEventListener('error', ()=>vid.remove(), {once:true});
+    if(reduce){ vid.removeAttribute('loop'); }
+    else { vid.play().catch(()=>{}); }   // autoplay refused → poster stays
+    return;
+  }
+  if(ASSETS.hero){ cv.remove(); vid.remove(); return; }
+  vid.remove();
+
+  /* no asset supplied — render an original underwater scene in the brand blues */
+  const ctx = cv.getContext('2d');
+  let W=0, H=0, raf=0, t=0, visible=true;
+
+  const rays = Array.from({length:7},(_,i)=>({
+    x:(i+0.5)/7, w:0.05+Math.random()*0.10, a:0.08+Math.random()*0.10,
+    sp:0.12+Math.random()*0.22, ph:Math.random()*6.2832
+  }));
+  const motes = Array.from({length:70},()=>({
+    x:Math.random(), y:Math.random(), r:0.4+Math.random()*1.9,
+    sp:0.08+Math.random()*0.22, a:0.10+Math.random()*0.40, ph:Math.random()*6.2832
+  }));
+
+  function size(){
+    const dpr = Math.min(window.devicePixelRatio||1, 2);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function draw(){
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#14496a'); g.addColorStop(.45,'#0b2d44'); g.addColorStop(1,'#000000');
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+    ctx.globalCompositeOperation='lighter';
+    const lean = W*0.13;
+    for(const r of rays){
+      const cx = (r.x + Math.sin(t*r.sp*6 + r.ph)*0.06)*W, w = r.w*W;
+      const a = r.a*(0.65 + 0.35*Math.sin(t*r.sp*9 + r.ph));
+      const lg = ctx.createLinearGradient(cx,0,cx+lean,H);
+      lg.addColorStop(0,`rgba(150,205,242,${a})`);
+      lg.addColorStop(.55,`rgba(60,156,216,${a*0.35})`);
+      lg.addColorStop(1,'rgba(60,156,216,0)');
+      ctx.fillStyle=lg;
+      ctx.beginPath();
+      ctx.moveTo(cx-w/2,0); ctx.lineTo(cx+w/2,0);
+      ctx.lineTo(cx+lean+w*1.5,H); ctx.lineTo(cx+lean-w*1.5,H);
+      ctx.closePath(); ctx.fill();
+    }
+
+    for(let i=0;i<3;i++){                 // caustic ripples near the surface
+      const y = H*(0.04 + i*0.07);
+      ctx.beginPath();
+      for(let x=0;x<=W;x+=12){
+        const yy = y + Math.sin(x*0.009 + t*(2+i*0.6) + i)*H*0.016
+                     + Math.sin(x*0.021 - t*1.4 + i)*H*0.008;
+        x ? ctx.lineTo(x,yy) : ctx.moveTo(x,yy);
+      }
+      ctx.strokeStyle=`rgba(170,215,245,${0.08 - i*0.02})`;
+      ctx.lineWidth=1.4; ctx.stroke();
+    }
+
+    for(const m of motes){                // drifting particulate
+      const x = (m.x + Math.sin(t*1.2 + m.ph)*0.012)*W;
+      ctx.beginPath();
+      ctx.arc(x, m.y*H, m.r, 0, 6.2832);
+      ctx.fillStyle=`rgba(200,230,250,${m.a*0.5})`;
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+
+  function loop(){
+    t += 0.0045;
+    for(const m of motes){
+      m.y -= m.sp*0.0012;
+      if(m.y < -0.02){ m.y = 1.02; m.x = Math.random(); }
+    }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  const start = ()=>{ if(!raf && visible && !reduce) raf = requestAnimationFrame(loop); };
+  const stop  = ()=>{ if(raf){ cancelAnimationFrame(raf); raf = 0; } };
+
+  size(); draw();
+  if(reduce) return;                      // one static frame, no animation
+
+  let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ size(); draw(); }, 150); });
+  document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : start());
+  new IntersectionObserver(es=>{ visible = es[0].isIntersecting; visible ? start() : stop(); },
+    {threshold:0}).observe($('.hero'));
+  start();
+})();
+
+/* ---------- export markets: scrolling flag strip ---------- */
+const MARKETS = [
+  ['bd','Bangladesh'], ['vn','Vietnam'],      ['za','South Africa'], ['us','United States'],
+  ['ca','Canada'],     ['kr','South Korea'],  ['cn','China'],        ['sg','Singapore'],
+  ['lk','Sri Lanka'],  ['my','Malaysia'],     ['id','Indonesia'],    ['al','Albania'],
+  ['sa','Saudi Arabia'],['cl','Chile']
+];
+(function(){
+  const track = $('#flagTrack');
+  if(!track) return;
+  const group = MARKETS.map(([code,name])=>
+    `<span class="flag"><img src="img/flags/${esc(code)}.svg" alt=""  width="30" height="22" decoding="async"><span>${esc(name)}</span></span>`
+  ).join('');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // two identical groups so the loop seams; the copy is hidden from screen readers
+  track.innerHTML = reduce
+    ? `<div class="flag-group">${group}</div>`
+    : `<div class="flag-group">${group}</div><div class="flag-group" aria-hidden="true">${group}</div>`;
+  if(!reduce){
+    // scale duration to item count so speed stays even if the list changes
+    track.style.animationDuration = (MARKETS.length * 3.7).toFixed(1) + 's';
+  }
+})();
+
+/* ---------- products ---------- */
+const grid = $('#grid');
+let activeCat = 'all';
+
+function cardMarkup(p){
+  return `<button class="card" data-id="${esc(p.id)}" aria-label="View details for ${esc(p.name)}">
+    <div class="card-media">
+      <span class="card-tag">${esc(p.cat)}</span>
+      <div class="slot ${ASSETS[p.id] ? 'filled' : ''}" data-slot="${esc(p.id)}">${slotMarkup(p.id, p.name)}</div>
+    </div>
+    <div class="card-body">
+      <h3>${esc(p.name)}</h3>
+      <span class="card-link">View details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </div>
+  </button>`;
+}
+function render(){
+  const list = activeCat === 'all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeCat);
+  grid.innerHTML = list.length ? list.map(cardMarkup).join('')
+    : `<div class="empty">No products in this category.</div>`;
+  $$('.card', grid).forEach(c=>c.addEventListener('click',()=>openModal(c.dataset.id)));
+}
+
+const counts = {all:PRODUCTS.length};
+PRODUCTS.forEach(p=>counts[p.cat] = (counts[p.cat]||0)+1);
+Object.keys(counts).forEach(k=>{ const el = $('#c'+k); if(el) el.textContent = counts[k]; });
+
+$$('.filter').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    activeCat = btn.dataset.cat;
+    $$('.filter').forEach(b=>b.setAttribute('aria-pressed', String(b===btn)));
+    render();
+  });
+});
+render();
+
+/* ---------- modal ---------- */
+const modal = $('#modal');
+let lastFocus = null;
+function openModal(id){
+  const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+  lastFocus = document.activeElement;
+  $('#modalTag').textContent   = p.cat;
+  $('#modalTitle').textContent = p.name;
+  $('#modalDesc').textContent  = p.desc;
+  const ms = $('#modalSlot');
+  ms.dataset.slot = p.id;
+  ms.classList.toggle('filled', !!ASSETS[p.id]);
+  ms.innerHTML = slotMarkup(p.id, p.name);
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  $('#modalClose').focus();
+}
+function closeModal(){
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  if(lastFocus) lastFocus.focus();
+}
+$('#modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+$('#modalCta').addEventListener('click', closeModal);
+addEventListener('keydown', e=>{
+  if(e.key==='Escape'){
+    if(modal.classList.contains('open')) closeModal();
+    if(mnav.classList.contains('open')) setNav(false);
+  }
+});
+
+/* ---------- forms (front-end only) ---------- */
+function wireSignup(formId, inputId, noteId){
+  $(formId).addEventListener('submit', e=>{
+    e.preventDefault();
+    const i = $(inputId), note = $(noteId);
+    if(!i.value || !i.checkValidity()){ note.textContent = 'Please enter a valid email address.'; i.focus(); return; }
+    note.textContent = 'Thanks — connect this form to your mailing provider to go live.';
+    i.value = '';
+  });
+}
+wireSignup('#newsForm', '#newsEmail', '#newsNote');
+wireSignup('#ftrForm', '#ftrEmail', '#ftrNote');
+
+$('#contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const email = $('#fEmail'), ok = $('#formOk');
+  if(!email.value || !email.checkValidity()){
+    ok.textContent = 'Please enter a valid email address so we can reply.';
+    ok.classList.add('show'); email.focus(); return;
+  }
+  ok.textContent = 'Thanks — connect this form to your mail handler to go live.';
+  ok.classList.add('show');
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:.12, rootMargin:'0px 0px -40px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* ---------- smooth anchor offset ---------- */
+$$('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const t = document.querySelector(a.getAttribute('href'));
+    if(!t) return;
+    e.preventDefault();
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 66, behavior:'smooth' });
+  });
+});
+</script>
+</body>
+</html>
