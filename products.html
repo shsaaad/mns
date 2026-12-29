@@ -134,6 +134,9 @@ p{margin:0}
   .row{grid-template-columns:1fr}
   .row:nth-child(even) .row-media{order:0}
   .bar-count{display:none}
+  .bar-in{padding:12px clamp(20px,5vw,40px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bar-in::-webkit-scrollbar{display:none}
+  .bar-in .filter{flex:none}
 }
 @media (max-width:560px){.ftr-grid{grid-template-columns:1fr}.brand-mark{height:40px}}
 </style>
