@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MNS Seafood — Website Redesign</title>
+<title>MNS Seafood | Seafood Processing and Export, Pakistan</title>
 <meta name="claude:search" content="A corporate website for a seafood processing and export company, covering its facility, quality standards, certifications and a filterable range of seventeen frozen fish, shrimp and prawn product lines. Visitors browse products, open a detail panel for each one, and send an enquiry through a contact form. Dark ocean-navy hero with teal and coral accents over light editorial sections. Also described as a seafood exporter site, frozen food B2B landing page, or food manufacturer company profile.">
-<meta name="description" content="MNS Seafood Private Limited — managed seafood processing and export from one of Pakistan's largest facilities. IQF and block-packed fish, shrimp and prawns, graded to export standard.">
+<meta name="description" content="MNS Seafood Private Limited processes and exports seafood from one of Pakistan's largest facilities: IQF and block-packed fish, shrimp and prawns, graded to export standard.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sora/index.css">
 <style>
 :root{
-  /* palette sampled from the MN Gold logo: black, white, blue ramp */
+  /* brand colours, from the MN Gold logo */
   --abyss:#000000;        /* logo outer ring */
   --deep:#103b55;
   --sea:#1b5d84;
@@ -59,7 +59,7 @@ p{margin:0}
 .sect-title{font-size:clamp(30px,4.6vw,52px);margin-top:18px}
 .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin-top:20px;line-height:1.6}
 
-/* ---------- buttons ---------- */
+/* buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   padding:15px 28px;border-radius:100px;font-weight:650;font-size:15px;letter-spacing:.01em;
@@ -76,7 +76,7 @@ p{margin:0}
 .btn-dark{background:var(--deep);color:#fff}
 .btn-dark:hover{background:var(--abyss)}
 
-/* ---------- header ---------- */
+/* header */
 .hdr{position:fixed;inset:0 0 auto;z-index:90;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
 .hdr-in{display:flex;align-items:center;gap:28px;height:76px}
 .hdr.stuck{background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 var(--line),var(--shadow-sm)}
@@ -116,7 +116,7 @@ p{margin:0}
   padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);letter-spacing:-.02em;
 }
 
-/* ---------- hero ---------- */
+/* hero */
 .hero{position:relative;background:var(--abyss);color:#fff;overflow:hidden;padding:clamp(140px,19vw,200px) 0 0}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg .slot{position:absolute;inset:0;border-radius:0;opacity:.3;z-index:0}
@@ -173,7 +173,7 @@ p{margin:0}
   .flag-group{flex-wrap:wrap}
 }
 
-/* ---------- image slots ---------- */
+/* image slots */
 .slot{
   position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--deep);
   display:grid;place-items:center;isolation:isolate;
@@ -206,11 +206,11 @@ p{margin:0}
 .slot.filled .slot-note{display:none}
 .slot.filled::after{display:none}
 
-/* ---------- intro ---------- */
+/* intro */
 .intro{background:var(--foam);border-bottom:1px solid var(--line)}
 .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,76px);align-items:center}
 
-/* ---------- capability cards ---------- */
+/* capability cards */
 .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:22px;margin-top:52px}
 .cap{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px 32px;
@@ -239,7 +239,7 @@ p{margin:0}
   content:"";position:absolute;left:4.5px;top:11.5px;width:4px;height:4px;border-radius:50%;background:var(--teal-dk);
 }
 
-/* ---------- three feature blocks ---------- */
+/* three feature blocks */
 .blocks-band{background:linear-gradient(180deg,#1b5d84 0%,#143f5c 100%);position:relative;overflow:hidden}
 .blocks-band::before{
   content:"";position:absolute;inset:0;
@@ -262,7 +262,7 @@ p{margin:0}
 .block h3{font-size:clamp(18px,2vw,21px);color:#fff;margin-bottom:12px}
 .block p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.62}
 
-/* ---------- dark band ---------- */
+/* dark band */
 .band{background:var(--abyss);color:#fff;position:relative;overflow:hidden}
 .band::before{
   content:"";position:absolute;inset:0;
@@ -280,7 +280,7 @@ p{margin:0}
 #facility .cap{padding:clamp(30px,3.4vw,42px) clamp(26px,3vw,38px)}
 @media (max-width:720px){#facility .caps{grid-template-columns:1fr}}
 
-/* ---------- products ---------- */
+/* products */
 .filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:38px}
 .filter{
   padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;
@@ -320,7 +320,7 @@ p{margin:0}
   border:1.5px dashed var(--line);border-radius:var(--r-lg);
 }
 
-/* ---------- certifications ---------- */
+/* certifications */
 .cert-intro{max-width:none}
 .certs{
   display:grid;grid-template-columns:repeat(3,1fr);
@@ -348,7 +348,7 @@ p{margin:0}
   border-radius:50%;background:var(--teal);
 }
 
-/* ---------- newsletter ---------- */
+/* newsletter */
 .news{
   background:linear-gradient(135deg,var(--deep),var(--abyss) 70%);color:#fff;
   border-radius:var(--r-lg);padding:clamp(38px,6vw,64px);position:relative;overflow:hidden;
@@ -370,7 +370,7 @@ p{margin:0}
 .news-form input:focus{outline:none;border-color:var(--teal);background:rgba(255,255,255,.14)}
 .news-note{font-size:13px;color:rgba(255,255,255,.44);margin-top:16px}
 
-/* ---------- contact ---------- */
+/* contact */
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5.5vw,64px)}
 .ccards{display:flex;flex-direction:column;gap:14px;margin-top:34px}
 .ccard{
@@ -423,7 +423,7 @@ p{margin:0}
 .form-ok.show{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- footer ---------- */
+/* footer */
 .ftr{background:var(--abyss);color:#fff;padding:clamp(56px,8vw,84px) 0 0}
 .ftr-grid{display:grid;grid-template-columns:1.6fr 1fr 1.3fr;gap:clamp(28px,4.5vw,56px);padding-bottom:52px}
 .ftr .brand-name,.ftr .brand-sub{color:#fff}
@@ -460,7 +460,7 @@ p{margin:0}
 }
 .ftr-btm a:hover{color:var(--teal)}
 
-/* ---------- modal ---------- */
+/* modal */
 .modal{
   position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;
   background:rgba(4,19,28,.74);backdrop-filter:blur(6px);
@@ -487,11 +487,11 @@ p{margin:0}
 .modal-body p{color:var(--muted);font-size:16px;line-height:1.65}
 .modal-body .btn{margin-top:26px}
 
-/* ---------- reveal ---------- */
+/* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.3,1),transform .7s cubic-bezier(.2,.8,.3,1)}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- responsive ---------- */
+/* responsive */
 @media (max-width:980px){
   .nav,.hdr-cta .btn{display:none}
   .burger{display:grid}
@@ -515,7 +515,7 @@ p{margin:0}
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
+<!-- Header -->
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a href="#top" class="brand" aria-label="MNS Seafood home">
@@ -559,7 +559,7 @@ p{margin:0}
   </nav>
 </div>
 
-<!-- ============ HERO ============ -->
+<!-- Hero -->
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
     <canvas id="heroCanvas"></canvas>
@@ -570,7 +570,7 @@ p{margin:0}
     <p class="eyebrow on-dark">Seafood Processing &amp; Export · Pakistan</p>
     <h1>Pakistan's Premier Seafood <em>to the World.</em></h1>
     <p class="hero-lede">
-      Processing, freezing and sustainable sourcing, delivered to export standard.
+      Sustainably sourced, processed and frozen in Karachi, and packed to export standard.
     </p>
     <div class="hero-acts">
       <a href="contact.html" class="btn btn-primary">
@@ -589,12 +589,12 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
+<!-- About -->
 <section class="sect intro" id="about">
   <div class="wrap intro-grid">
     <div class="rv">
       <p class="eyebrow">About us</p>
-      <h2 class="sect-title">Excellence in Global Seafood Export</h2>
+      <h2 class="sect-title">A Karachi Seafood Exporter</h2>
       <p class="lede">
         MNS Seafood Private Limited, home of the MN Gold brand, has been processing and exporting
         seafood since 1990, and operates one of Pakistan's largest seafood facilities.
@@ -608,7 +608,7 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ THREE FEATURE BLOCKS ============ -->
+<!-- Three feature blocks -->
 <section class="sect blocks-band">
   <div class="wrap">
     <div class="blocks">
@@ -618,7 +618,7 @@ p{margin:0}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.2 7 19.8 17M19.8 7 4.2 17"/><path d="m9.5 3.8 2.5 2 2.5-2M9.5 20.2l2.5-2 2.5 2"/></svg>
         </div>
         <h3>2 Years of Shelf Life</h3>
-        <p>Thanks to our advanced flash-freezing technology and reliable cold-chain logistics.</p>
+        <p>We flash freeze our products and keep them in a cold chain all the way to shipping.</p>
       </article>
 
       <article class="block rv">
@@ -626,7 +626,7 @@ p{margin:0}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5 12 3.5 3 8.5v7l9 5 9-5v-7Z"/><path d="m3 8.5 9 5 9-5M12 13.5v7"/></svg>
         </div>
         <h3>Customised Packaging</h3>
-        <p>Flexible options tailored to buyer requirements, including IQF (Individually Quick Frozen) and Block Packing.</p>
+        <p>We pack to each buyer's spec, either IQF (individually quick frozen) or in blocks.</p>
       </article>
 
       <article class="block rv">
@@ -634,14 +634,14 @@ p{margin:0}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m15 17.5 2 2 4-4"/></svg>
         </div>
         <h3>Graded by Industry Experts</h3>
-        <p>To ensure uniform counts per carton and consistent sizing for products like Indian Mackerel and Ladyfish.</p>
+        <p>Our graders keep counts per carton and sizes consistent, for lines like Indian Mackerel and Ladyfish.</p>
       </article>
 
     </div>
   </div>
 </section>
 
-<!-- ============ PRODUCTS ============ -->
+<!-- Products -->
 <section class="sect" id="products" style="background:var(--foam);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="rv" style="max-width:660px">
@@ -663,12 +663,12 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ FACILITY ============ -->
+<!-- Facility -->
 <section class="sect band" id="facility">
   <div class="wrap">
     <div class="rv" style="max-width:720px">
       <p class="eyebrow on-dark">Our facility</p>
-      <h2 class="sect-title">A state-of-the-art facility built for export-grade production.</h2>
+      <h2 class="sect-title">Our Karachi plant is set up for export-grade production.</h2>
     </div>
     <div class="caps">
       <article class="cap rv">
@@ -713,18 +713,14 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ CERTIFICATIONS ============ -->
+<!-- Certifications -->
 <section class="sect" id="certifications">
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Compliance</p>
       <h2 class="sect-title">Certifications &amp; Compliance</h2>
       <p class="lede cert-intro">
-        Our products meet the highest standards of quality and safety. We are certified Halal,
-        ensuring compliance with Islamic dietary requirements. Our HACCP certification
-        demonstrates our commitment to food safety and hazard analysis at every stage of
-        production. Additionally, we hold approval from the Marine Department of Pakistan,
-        confirming our adherence to maritime and seafood industry regulations and best practices.
+        We are Halal certified, so our products meet Islamic dietary requirements. Our HACCP certification covers food safety and hazard analysis at every stage of production. The Marine Department of Pakistan has also approved us, and we follow the country's maritime and seafood industry regulations.
       </p>
     </div>
 
@@ -736,8 +732,8 @@ p{margin:0}
         <h3><em>Halal</em> Certified</h3>
         <ul>
           <li>Certified according to recognized Halal standards</li>
-          <li>Ensures compliance with Islamic dietary requirements</li>
-          <li>Suitable for Halal-sensitive international and domestic markets</li>
+          <li>Meets Islamic dietary requirements</li>
+          <li>Suitable for Halal markets at home and abroad</li>
         </ul>
       </article>
 
@@ -748,7 +744,7 @@ p{margin:0}
         <h3><em>HACCP</em> Certified</h3>
         <ul>
           <li>Hazard Analysis &amp; Critical Control Points</li>
-          <li>Fully implemented food safety management system</li>
+          <li>Food safety management system in use across the plant</li>
           <li>Controls biological, chemical, and physical hazards</li>
           <li>Applied across sourcing, processing, packing, and storage</li>
         </ul>
@@ -769,14 +765,14 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ NEWSLETTER ============ -->
+<!-- Newsletter -->
 <section class="sect" style="padding-top:0">
   <div class="wrap">
     <div class="news rv">
       <div class="news-in">
-        <p class="eyebrow on-dark">Stay Connected</p>
-        <h2>Get to Know More</h2>
-        <p>Updates on availability, export market insights and facility news.</p>
+        <p class="eyebrow on-dark">Newsletter</p>
+        <h2>Join Our Mailing List</h2>
+        <p>News on stock, export markets and the plant, sent by email.</p>
         <form class="news-form" id="newsForm" novalidate>
           <label for="newsEmail" class="sr">Email address</label>
           <input type="email" id="newsEmail" name="email" placeholder="Your email" required autocomplete="email">
@@ -791,7 +787,7 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
+<!-- Contact -->
 <section class="sect" id="contact" style="background:var(--foam);border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0">
   <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
     <div>
@@ -803,7 +799,7 @@ p{margin:0}
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
+<!-- Footer -->
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
@@ -834,8 +830,8 @@ p{margin:0}
         </ul>
       </div>
       <div class="ftr-connect">
-        <h4>Let's connect globally</h4>
-        <p>Subscribe for updates from MNS Seafood.</p>
+        <h4>Newsletter</h4>
+        <p>Updates from MNS Seafood by email.</p>
         <form class="ftr-form" id="ftrForm" novalidate>
           <label for="ftrEmail" class="sr">Email address</label>
           <input type="email" id="ftrEmail" placeholder="Your email" required autocomplete="email">
@@ -851,7 +847,7 @@ p{margin:0}
   </div>
 </footer>
 
-<!-- ============ MODAL ============ -->
+<!-- Modal -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <div class="modal-media"><div class="slot" id="modalSlot"><div class="slot-note"></div></div></div>
@@ -871,23 +867,11 @@ p{margin:0}
 </div>
 
 <script>
-/* =======================================================================
-   ASSET MAP — the client's own image files go here.
-
-   IMPORTANT: this page runs in a sandboxed frame that BLOCKS remote
-   images. A hotlinked https:// URL will silently fail to load. Images
-   must ship as the page's own files and be referenced by RELATIVE path,
-   e.g. "img/tiger-shrimp.webp".
-
-   Any key left empty renders a labelled placeholder slot instead, so the
-   layout stays intact until assets land. Product keys use the product `id`.
-   ======================================================================= */
+/* Image paths, relative to this page. An empty key shows a placeholder.
+   Product keys match the product id. */
 const ASSETS = {
-  /* Hero background. Priority: heroVideo > hero (still) > animated canvas fallback.
-     heroVideo must be a RELATIVE path to a file published with this page,
-     e.g. "video/hero.mp4" — remote URLs are blocked. Use H.264 MP4, muted,
-     ~8-15s seamless loop, 1920x1080, under ~6 MB. Set "hero" too: it is used
-     as the poster frame while the video buffers. */
+  /* Hero: heroVideo (muted MP4 loop) is used first, then the hero still,
+     then the canvas background. hero is also the video poster. */
   "heroVideo": "",
   "hero": "",
   "processing-seafood": "img/processing-floor.webp",
@@ -903,9 +887,7 @@ const ASSETS = {
   "sardine-fish": "img/products/sardine-fish.webp"
 };
 
-/* =======================================================================
-   PRODUCTS — the 8 lines shown on the homepage
-   ======================================================================= */
+/* Homepage products (8) */
 const PRODUCTS = [
   {id:"leather-jacket-fish", name:"Leather Jacket Fish", cat:"FISH",
    desc:"Frozen, ready-to-cook fish with a firm texture and mild flavour, used in Asian seafood cuisine. Suited to frying, grilling and foodservice."},
@@ -925,7 +907,7 @@ const PRODUCTS = [
    desc:"Small, oily frozen fish with rich flavour, high in protein and omega-3s. Suited to canning."}
 ];
 
-/* ---------- helpers ---------- */
+/* helpers */
 const $  = (s,c)=> (c||document).querySelector(s);
 const $$ = (s,c)=> Array.from((c||document).querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -952,12 +934,12 @@ function paintSlot(el){
   if(ASSETS[key]) el.classList.add('filled');
 }
 
-/* ---------- header scroll ---------- */
+/* header scroll */
 const hdr = $('#hdr');
 const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 40);
 onScroll(); addEventListener('scroll', onScroll, {passive:true});
 
-/* ---------- mobile nav ---------- */
+/* mobile nav */
 const mnav = $('#mnav'), burger = $('#burger');
 const setNav = open => {
   mnav.classList.toggle('open', open);
@@ -968,10 +950,10 @@ burger.addEventListener('click', ()=>setNav(true));
 $('#mnavClose').addEventListener('click', ()=>setNav(false));
 $$('#mnav nav a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
 
-/* ---------- static slots ---------- */
+/* static slots */
 $$('.slot[data-slot]').forEach(paintSlot);
 
-/* ---------- hero background: video > still image > animated canvas ---------- */
+/* hero background */
 (function(){
   const cv = $('#heroCanvas'), vid = $('#heroVideo'), slot = $('.hero-bg .slot');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -983,19 +965,19 @@ $$('.slot[data-slot]').forEach(paintSlot);
     vid.setAttribute('poster', ASSETS.hero);
   }
 
-  if(ASSETS.heroVideo){                  // a real clip wins
+  if(ASSETS.heroVideo){                  // use the video when one is set
     cv.remove();
     vid.src = ASSETS.heroVideo;
     vid.addEventListener('loadeddata', ()=>vid.classList.add('ready'), {once:true});
     vid.addEventListener('error', ()=>vid.remove(), {once:true});
     if(reduce){ vid.removeAttribute('loop'); }
-    else { vid.play().catch(()=>{}); }   // autoplay refused → poster stays
+    else { vid.play().catch(()=>{}); }   // autoplay blocked: keep the poster
     return;
   }
   if(ASSETS.hero){ cv.remove(); vid.remove(); return; }
   vid.remove();
 
-  /* no asset supplied — render an original underwater scene in the brand blues */
+  /* no image or video set: draw the canvas background */
   const ctx = cv.getContext('2d');
   let W=0, H=0, raf=0, t=0, visible=true;
 
@@ -1083,7 +1065,7 @@ $$('.slot[data-slot]').forEach(paintSlot);
   start();
 })();
 
-/* ---------- export markets: scrolling flag strip ---------- */
+/* export markets flag strip */
 const MARKETS = [
   ['bd','Bangladesh'], ['vn','Vietnam'],      ['za','South Africa'], ['us','United States'],
   ['ca','Canada'],     ['kr','South Korea'],  ['cn','China'],        ['sg','Singapore'],
@@ -1097,17 +1079,17 @@ const MARKETS = [
     `<span class="flag"><img src="img/flags/${esc(code)}.svg" alt=""  width="30" height="22" decoding="async"><span>${esc(name)}</span></span>`
   ).join('');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // two identical groups so the loop seams; the copy is hidden from screen readers
+  // second copy makes the loop seamless; hidden from screen readers
   track.innerHTML = reduce
     ? `<div class="flag-group">${group}</div>`
     : `<div class="flag-group">${group}</div><div class="flag-group" aria-hidden="true">${group}</div>`;
   if(!reduce){
-    // scale duration to item count so speed stays even if the list changes
+    // keep the scroll speed the same whatever the number of flags
     track.style.animationDuration = (MARKETS.length * 3.7).toFixed(1) + 's';
   }
 })();
 
-/* ---------- products ---------- */
+/* products */
 const grid = $('#grid');
 let activeCat = 'all';
 
@@ -1145,7 +1127,7 @@ $$('.filter').forEach(btn=>{
 });
 render();
 
-/* ---------- modal ---------- */
+/* modal */
 const modal = $('#modal');
 let lastFocus = null;
 function openModal(id){
@@ -1177,13 +1159,13 @@ addEventListener('keydown', e=>{
   }
 });
 
-/* ---------- forms (front-end only) ---------- */
+/* forms (no backend yet) */
 function wireSignup(formId, inputId, noteId){
   $(formId).addEventListener('submit', e=>{
     e.preventDefault();
     const i = $(inputId), note = $(noteId);
     if(!i.value || !i.checkValidity()){ note.textContent = 'Please enter a valid email address.'; i.focus(); return; }
-    note.textContent = 'Thanks — connect this form to your mailing provider to go live.';
+    note.textContent = 'Thanks. Email sign-up isn\'t switched on yet, so please contact us directly for now.';
     i.value = '';
   });
 }
@@ -1197,17 +1179,17 @@ $('#contactForm') && $('#contactForm').addEventListener('submit', e=>{
     ok.textContent = 'Please enter a valid email address so we can reply.';
     ok.classList.add('show'); email.focus(); return;
   }
-  ok.textContent = 'Thanks — connect this form to your mail handler to go live.';
+  ok.textContent = 'Thanks. This form isn\'t connected yet, so please call or email us directly.';
   ok.classList.add('show');
 });
 
-/* ---------- reveal on scroll ---------- */
+/* reveal on scroll */
 const io = new IntersectionObserver(entries=>{
   entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
 },{threshold:.12, rootMargin:'0px 0px -40px'});
 $$('.rv').forEach(el=>io.observe(el));
 
-/* ---------- smooth anchor offset ---------- */
+/* smooth anchor offset */
 $$('a[href^="#"]').forEach(a=>{
   a.addEventListener('click', e=>{
     const t = document.querySelector(a.getAttribute('href'));
