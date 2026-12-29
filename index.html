@@ -967,6 +967,7 @@ $$('.slot[data-slot]').forEach(paintSlot);
 
   if(ASSETS.heroVideo){                  // use the video when one is set
     cv.remove();
+    slot.remove();                       // poster lives on the video itself
     vid.src = ASSETS.heroVideo;
     vid.addEventListener('loadeddata', ()=>vid.classList.add('ready'), {once:true});
     vid.addEventListener('error', ()=>vid.remove(), {once:true});
