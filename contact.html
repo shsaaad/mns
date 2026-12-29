@@ -224,6 +224,16 @@ p{margin:0}
 .qr-img img{width:100%;height:100%;object-fit:contain}
 @media (max-width:980px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:620px){.fgrid{grid-template-columns:1fr}.ccard-lbl{display:block}}
+.infoband{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--deep),var(--abyss) 80%);color:#fff;position:relative}
+.infoband::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 90% 0%,rgba(60,156,216,.22),transparent 60%);pointer-events:none}
+.ib{position:relative;padding:clamp(28px,3.4vw,40px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.ib+.ib{border-left:1px solid rgba(255,255,255,.12)}
+.ib-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(60,156,216,.18);color:#8fd0f5;margin-bottom:16px}
+.ib-ico svg{width:22px;height:22px}
+.ib-lbl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ib-val{font-size:16px;font-weight:600;margin-top:8px;line-height:1.5;color:#fff;word-break:break-word}
+.ib-val a:hover{color:#8fd0f5}
+@media (max-width:760px){.infoband{grid-template-columns:1fr}.ib+.ib{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
 </style>
 </head>
 <body>
@@ -289,26 +299,6 @@ p{margin:0}
           <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
           <span><span class="ccard-lbl">Email</span><span class="ccard-val">info@mnsseafood.com<span>nabeellassi@mnsseafood.com</span></span></span>
         </a>
-        <a class="ccard" href="tel:+922135011514">
-          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5h6v16Z"/><path d="M3 21h18"/></svg></span>
-          <span><span class="ccard-lbl">Factory 1</span><span class="ccard-val">A 29-31<span>Tel: +92-21-3501151-4</span></span></span>
-        </a>
-        <a class="ccard" href="tel:+922135011555">
-          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5h6v16Z"/><path d="M3 21h18"/></svg></span>
-          <span><span class="ccard-lbl">Factory 2</span><span class="ccard-val">A-45<span>Tel: +92-21-35011555-8</span></span></span>
-        </a>
-        <div class="ccard">
-          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span><span class="ccard-lbl">Address</span><span class="ccard-val">Korangi Fish Harbour, Chashma Goth, Landhi, Karachi-75160</span></span>
-        </div>
-        <a class="ccard" href="mailto:mnsgold786@hotmail.com">
-          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
-          <span><span class="ccard-lbl">Email</span><span class="ccard-val">mnsgold786@hotmail.com</span></span>
-        </a>
-        <a class="ccard" href="https://mukhinoordin.com" target="_blank" rel="noopener">
-          <span class="ccard-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
-          <span><span class="ccard-lbl">Website</span><span class="ccard-val">mukhinoordin.com</span></span>
-        </a>
       </div>
       <div class="qr-row">
         <div class="qr">
@@ -349,6 +339,25 @@ p{margin:0}
         </button>
         <div class="form-ok" id="formOk" role="status"></div>
       </form>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="infoband rv">
+      <div class="ib">
+        <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <p class="ib-lbl">Visit us</p>
+        <p class="ib-val">Korangi Fish Harbour, Chashma Goth,<br>Landhi, Karachi-75160</p>
+      </div>
+      <div class="ib">
+        <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+        <p class="ib-lbl">Write to us</p>
+        <p class="ib-val"><a href="mailto:mnsgold786@hotmail.com">mnsgold786@hotmail.com</a></p>
+      </div>
+      <div class="ib">
+        <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+        <p class="ib-lbl">Group website</p>
+        <p class="ib-val"><a href="https://mukhinoordin.com" target="_blank" rel="noopener">mukhinoordin.com</a></p>
+      </div>
     </div>
   </div>
 </main>
