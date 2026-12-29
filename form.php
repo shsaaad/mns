@@ -17,7 +17,7 @@ declare(strict_types=1);
 // ====================== SETTINGS ======================
 
 /** Where enquiries and signups are delivered. Separate several with commas. */
-const MAIL_TO = 'mngold786@hotmail.com';
+const MAIL_TO = 'mnsgold786@hotmail.com';
 
 /**
  * The "From" address. This MUST be a mailbox on your own domain or mail
