@@ -224,16 +224,18 @@ p{margin:0}
 .qr-img img{width:100%;height:100%;object-fit:contain}
 @media (max-width:980px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:620px){.fgrid{grid-template-columns:1fr}.ccard-lbl{display:block}}
-.infoband{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--deep),var(--abyss) 80%);color:#fff;position:relative}
+.infoband{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(6,1fr);border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--deep),var(--abyss) 80%);color:#fff;position:relative}
 .infoband::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 90% 0%,rgba(60,156,216,.22),transparent 60%);pointer-events:none}
 .ib{position:relative;padding:clamp(28px,3.4vw,40px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.ib{grid-column:span 2}.ib.ib-wide{grid-column:span 3;border-bottom:1px solid rgba(255,255,255,.12)}
 .ib+.ib{border-left:1px solid rgba(255,255,255,.12)}
+.ib-wide+.ib:not(.ib-wide){border-left:0}
 .ib-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(60,156,216,.18);color:#8fd0f5;margin-bottom:16px}
 .ib-ico svg{width:22px;height:22px}
 .ib-lbl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .ib-val{font-size:16px;font-weight:600;margin-top:8px;line-height:1.5;color:#fff;word-break:break-word}
 .ib-val a:hover{color:#8fd0f5}
-@media (max-width:760px){.infoband{grid-template-columns:1fr}.ib+.ib{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
+@media (max-width:760px){.infoband{grid-template-columns:1fr}.ib,.ib.ib-wide{grid-column:auto;border-bottom:0}.ib+.ib{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
 </style>
 </head>
 <body>
@@ -343,6 +345,16 @@ p{margin:0}
   </div>
   <div class="wrap">
     <div class="infoband rv">
+      <div class="ib ib-wide">
+        <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5h6v16Z"/><path d="M3 21h18"/></svg></span>
+        <p class="ib-lbl">Factory 1</p>
+        <p class="ib-val">A 29-31<br><a href="tel:+922135011514">Tel: +92-21-3501151-4</a></p>
+      </div>
+      <div class="ib ib-wide">
+        <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5h6v16Z"/><path d="M3 21h18"/></svg></span>
+        <p class="ib-lbl">Factory 2</p>
+        <p class="ib-val">A-45<br><a href="tel:+922135011555">Tel: +92-21-35011555-8</a></p>
+      </div>
       <div class="ib">
         <span class="ib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
         <p class="ib-lbl">Visit us</p>
