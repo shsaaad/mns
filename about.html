@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — MNS Seafood</title>
+<meta name="description" content="About MNS Seafood Private Limited: managed seafood processing and export from one of Pakistan's largest facilities at Korangi Fish Harbour, Karachi.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sora/index.css">
+<style>
+:root{
+  --abyss:#000000;--deep:#103b55;--sea:#1b5d84;--steel:#417da5;--teal:#3c9cd8;--teal-dk:#1f6f9f;
+  --coral:#3c9cd8;--coral-dk:#2b86c4;--ice:#dceffb;--foam:#f3f9fd;--paper:#ffffff;--ink:#06202e;--muted:#58748a;
+  --line:rgba(16,59,85,.14);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(16,59,85,.06);
+  --shadow:0 4px 12px rgba(16,59,85,.09),0 16px 40px rgba(16,59,85,.09);
+  --r:14px;--r-lg:22px;--maxw:1240px;
+  --display:'Sora Variable','Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter Variable','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:600}
+p{margin:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);border-radius:2px;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:100px;font-weight:650;font-size:15px;transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,background .22s;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .22s}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(60,156,216,.32)}
+.btn-primary:hover{background:var(--coral-dk)}
+
+/* header (always solid on this page after the dark head) */
+.hdr{position:fixed;inset:0 0 auto;z-index:90;transition:background .3s,box-shadow .3s}
+.hdr-in{display:flex;align-items:center;gap:28px;height:76px}
+.hdr.stuck{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 var(--line),var(--shadow-sm)}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;flex:none}
+.brand-mark{height:48px;width:auto}
+.brand-txt{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:var(--display);font-weight:700;font-size:18px;color:#fff;transition:color .3s}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
+.hdr.stuck .brand-name{color:var(--ink)}
+.hdr.stuck .brand-sub{color:var(--muted)}
+.nav{display:flex;gap:4px}
+.nav a{padding:9px 15px;border-radius:9px;font-size:14.5px;font-weight:550;color:rgba(255,255,255,.82);transition:color .2s,background .2s}
+.nav a:hover,.nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+.hdr.stuck .nav a{color:var(--muted)}
+.hdr.stuck .nav a:hover,.hdr.stuck .nav a[aria-current="page"]{color:var(--ink);background:var(--ice)}
+.hdr-cta{display:flex;align-items:center;gap:12px}
+.hdr-cta .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;width:42px;height:42px;border-radius:10px;place-items:center;color:#fff}
+.hdr.stuck .burger{color:var(--ink)}
+.burger svg{width:24px;height:24px}
+.mnav{position:fixed;inset:0;z-index:100;background:var(--abyss);display:flex;flex-direction:column;padding:22px clamp(20px,5vw,40px) 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;height:54px;margin-bottom:28px}
+.mnav-close{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08)}
+.mnav-close svg{width:22px;height:22px}
+.mnav nav{display:flex;flex-direction:column}
+.mnav nav a{font-family:var(--display);font-size:clamp(26px,7vw,38px);font-weight:600;color:#fff;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+
+/* page head */
+.phead{background:linear-gradient(160deg,#14496a 0%,#0b2d44 55%,#000 100%);color:#fff;padding:clamp(130px,16vw,170px) 0 clamp(48px,6vw,72px);position:relative;overflow:hidden}
+.phead::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 85% 10%,rgba(60,156,216,.28),transparent 60%)}
+.phead .wrap{position:relative}
+.crumb{font-size:13.5px;color:rgba(255,255,255,.6)}
+.crumb a:hover{color:#fff}
+.phead h1{font-size:clamp(38px,6.4vw,72px);margin-top:18px;letter-spacing:-.035em}
+.phead p.lede{font-size:clamp(17px,1.9vw,20px);color:rgba(255,255,255,.72);max-width:64ch;margin-top:20px}
+
+/* filter bar */
+.bar{position:sticky;top:76px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:16px 0}
+.bar-count{margin-left:auto;font-size:14px;color:var(--muted);font-weight:550}
+.filter{padding:9px 19px;border-radius:100px;font-size:14px;font-weight:600;border:1.5px solid var(--line);color:var(--muted);background:var(--paper);transition:all .22s}
+.filter:hover{border-color:var(--teal);color:var(--teal-dk)}
+.filter[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.filter small{opacity:.55;margin-left:6px}
+
+/* product rows */
+.list{padding:clamp(40px,6vw,72px) 0 clamp(72px,10vw,120px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row:nth-child(even) .row-media{order:2}
+.row-media{position:relative;aspect-ratio:1/1;border-radius:var(--r-lg);overflow:hidden;background:var(--deep);box-shadow:var(--shadow)}
+.row-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.row:hover .row-media img{transform:scale(1.04)}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:100px;background:var(--ice);color:var(--steel)}
+.row h2{font-size:clamp(28px,3.6vw,42px);margin-top:16px}
+.row p{color:var(--muted);font-size:16.5px;margin-top:16px;max-width:52ch}
+.specs{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.specs li{position:relative;padding-left:22px;font-size:15px;color:var(--muted)}
+.specs li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.row .btn{margin-top:26px}
+.row[hidden]{display:none}
+.empty{text-align:center;padding:64px 20px;color:var(--muted)}
+
+/* cta */
+.cta{background:var(--foam);border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0;text-align:center}
+.cta h2{font-size:clamp(26px,3.6vw,40px)}
+.cta p{color:var(--muted);margin:14px auto 28px;max-width:56ch}
+
+/* footer */
+.ftr{background:var(--abyss);color:#fff;padding:clamp(48px,7vw,72px) 0 0}
+.ftr-grid{display:grid;grid-template-columns:1.6fr 1fr 1.3fr;gap:clamp(28px,4.5vw,56px);padding-bottom:44px}
+.ftr .brand-sub{color:rgba(255,255,255,.5)}
+.ftr-about{color:rgba(255,255,255,.58);font-size:15px;margin-top:20px;max-width:38ch}
+.ftr h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.44);margin:0 0 18px}
+.ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.ftr ul a{font-size:15px;color:rgba(255,255,255,.72)}
+.ftr ul a:hover{color:var(--teal)}
+.ftr-contact p{color:rgba(255,255,255,.72);font-size:15px;margin-bottom:8px}
+.ftr-btm{border-top:1px solid rgba(255,255,255,.1);padding:26px 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.44)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.3,1),transform .7s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .nav,.hdr-cta .btn{display:none}
+  .burger{display:grid}
+  .ftr-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .row{grid-template-columns:1fr}
+  .row:nth-child(even) .row-media{order:0}
+  .bar-count{display:none}
+}
+@media (max-width:560px){.ftr-grid{grid-template-columns:1fr}.brand-mark{height:40px}}
+
+.sect{padding:clamp(64px,9vw,112px) 0}
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cap{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(30px,3.4vw,42px) clamp(26px,3vw,38px);transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s;position:relative;overflow:hidden}
+.cap::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),var(--steel));transform:scaleX(0);transform-origin:left;transition:transform .34s}
+.cap:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.cap:hover::before{transform:scaleX(1)}
+.cap-ico{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(145deg,rgba(60,156,216,.16),rgba(65,125,165,.1));color:var(--teal-dk)}
+.cap-ico svg{width:25px;height:25px}
+.cap h3{font-size:22px;margin-bottom:14px}
+.cap ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.cap li{font-size:15.5px;color:var(--muted);padding-left:22px;position:relative}
+.cap li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.photo{margin-top:clamp(40px,5vw,64px);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:21/9}
+.photo img{width:100%;height:100%;object-fit:cover}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,54px)}
+.cert-logo{min-height:clamp(118px,13vw,156px);display:flex;align-items:center;justify-content:center;margin-bottom:26px}
+.cert-logo img{max-height:clamp(118px,13vw,156px);width:auto;object-fit:contain;transition:transform .3s}
+.cert:hover .cert-logo img{transform:scale(1.05)}
+.cert h3{font-size:clamp(18px,2.1vw,22px);color:var(--steel);text-transform:uppercase;line-height:1.25;margin-bottom:16px}
+.cert h3 em{font-style:italic;font-weight:700;color:var(--teal-dk)}
+.cert ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cert li{position:relative;padding-left:20px;font-size:14.5px;color:var(--muted);line-height:1.55}
+.cert li::before{content:"";position:absolute;left:3px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+@media (max-width:760px){.caps{grid-template-columns:1fr}}
+@media (max-width:980px){.certs{grid-template-columns:1fr;gap:38px}}
+.phead.phead-photo{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.78) 100%),url("img/facility-hero.webp") center 30%/cover no-repeat}
+.phead.phead-photo::before{display:none}
+.phead.phead-about{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.8) 100%),url("img/processing-floor.webp") center 45%/cover no-repeat}
+.ab-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.ab-p{color:var(--muted);margin-top:18px;max-width:60ch}
+.ab-img{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.ab-img img{width:100%;height:100%;object-fit:cover}
+.ab-stats{background:linear-gradient(135deg,var(--deep),var(--abyss) 80%);color:#fff;padding:clamp(40px,5vw,56px) 0}
+.ab-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.st b{display:block;font-family:var(--display);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.02em}
+.st span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.65)}
+.ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:38px}
+.ab-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(26px,3vw,36px);background:var(--paper);transition:border-color .22s,box-shadow .22s}
+.ab-card:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+.ab-card h3{font-size:20px;margin-bottom:10px}
+.ab-card p{color:var(--muted);font-size:15.5px}
+.ab-alt{background:var(--foam);border-top:1px solid var(--line)}
+.ab-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
+.ab-list{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.ab-list li{position:relative;padding-left:22px;font-weight:600}
+.ab-list li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.ab-certs{display:flex;gap:22px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.ab-certs img{height:76px;width:auto}
+.btn-dark{background:var(--deep);color:#fff}.btn-dark:hover{background:var(--abyss)}
+.sect-title{font-size:clamp(30px,4.6vw,52px);margin-top:18px}
+.lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin-top:20px;line-height:1.6}
+@media (max-width:900px){.ab-intro,.ab-two{grid-template-columns:1fr}.ab-grid{grid-template-columns:1fr}.ab-stats-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="index.html" class="brand" aria-label="MNS Seafood home">
+      <img class="brand-mark" src="img/logo.png" alt="MN Gold" width="560" height="306">
+      <span class="brand-txt"><span class="brand-name">MNS Seafood</span><span class="brand-sub">Private Limited</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="products.html">Products</a>
+      <a href="facility.html" >Facility</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="certifications.html">Certifications</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="contact.html" class="btn btn-primary">Get in Touch
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mnav-top">
+    <span class="brand-name">Menu</span>
+    <button class="mnav-close" id="mnavClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="products.html">Products</a>
+    <a href="facility.html">Facility</a>
+    <a href="about.html">About Us</a>
+    <a href="certifications.html">Certifications</a>
+    <a href="contact.html">Get in Touch</a>
+  </nav>
+</div>
+
+<section class="phead phead-photo phead-about">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; About Us</p>
+    <h1>About MNS Seafood</h1>
+    <p class="lede">Pakistan's premier seafood, processed, frozen and delivered to export standard.</p>
+  </div>
+</section>
+
+<main>
+<section class="sect"><div class="wrap ab-intro">
+  <div class="rv">
+    <p class="eyebrow">Who we are</p>
+    <h2 class="sect-title">Excellence in Global Seafood Export</h2>
+    <p class="lede">MNS Seafood Private Limited was founded in 2025 as a managed processing and export company, operating one of Pakistan's largest seafood facilities.</p>
+    <p class="ab-p">From our base at Korangi Fish Harbour in Karachi, we handle processing, freezing and sustainable sourcing for fish, shrimp and prawns, and ship them to buyers across the world.</p>
+  </div>
+  <div class="ab-img rv"><img src="img/processing-floor.webp" alt="Workers processing seafood on stainless-steel tables in the MNS Seafood processing hall" loading="lazy"></div>
+</div></section>
+
+<section class="ab-stats"><div class="wrap ab-stats-row">
+  <div class="st rv"><b>100+</b><span>Clients across the world</span></div>
+  <div class="st rv"><b>2 years</b><span>Shelf life with flash freezing</span></div>
+  <div class="st rv"><b>17</b><span>Products in our range</span></div>
+  <div class="st rv"><b>IQF &amp; Block</b><span>Packing to buyer spec</span></div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="rv">
+    <p class="eyebrow">What sets us apart</p>
+    <h2 class="sect-title">Built for export buyers</h2>
+  </div>
+  <div class="ab-grid">
+    <article class="ab-card rv"><h3>2 Years of Shelf Life</h3><p>Thanks to our advanced flash-freezing technology and reliable cold-chain logistics.</p></article>
+    <article class="ab-card rv"><h3>Customised Packaging</h3><p>Flexible options tailored to buyer requirements, including IQF (Individually Quick Frozen) and Block Packing.</p></article>
+    <article class="ab-card rv"><h3>Graded by Industry Experts</h3><p>To ensure uniform counts per carton and consistent sizing for products like Indian Mackerel and Ladyfish.</p></article>
+  </div>
+</div></section>
+
+<section class="sect ab-alt"><div class="wrap ab-two">
+  <div class="rv">
+    <p class="eyebrow">Our facility</p>
+    <h2 class="sect-title" style="font-size:clamp(26px,3.4vw,40px)">A state-of-the-art facility</h2>
+    <ul class="ab-list">
+      <li>Temperature Control</li>
+      <li>Processing &amp; Handling</li>
+      <li>Cold Storage &amp; Logistics Infrastructure</li>
+      <li>Hygiene &amp; Quality Control Station</li>
+    </ul>
+    <a href="facility.html" class="btn btn-dark" style="margin-top:28px">See our facility <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="rv">
+    <p class="eyebrow">Compliance</p>
+    <h2 class="sect-title" style="font-size:clamp(26px,3.4vw,40px)">Certified and approved</h2>
+    <p class="ab-p">We are certified Halal and HACCP, and approved by the Marine Department of Pakistan, confirming our adherence to seafood industry regulations and best practices.</p>
+    <div class="ab-certs">
+      <img src="img/certs/halal.webp" alt="Halal certified" loading="lazy">
+      <img src="img/certs/haccp.webp" alt="HACCP certified" loading="lazy">
+      <img src="img/certs/marine.webp" alt="Marine Department of Pakistan" loading="lazy">
+    </div>
+    <a href="certifications.html" class="btn btn-dark" style="margin-top:28px">View certifications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></section>
+</main>
+<section class="cta">
+  <div class="wrap">
+    <h2>Talk to our export team</h2>
+    <p>Tell us the product, quantity and destination market, and we'll come back with availability and a quote.</p>
+    <a href="contact.html" class="btn btn-primary">Get in Touch
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <img class="brand-mark" src="img/logo.png" alt="MN Gold" width="560" height="306">
+          <span class="brand-txt"><span class="brand-name">MNS Seafood</span><span class="brand-sub">Private Limited</span></span>
+        </a>
+        <p class="ftr-about">Managed seafood processing and export from one of Pakistan's largest facilities.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="facility.html">Our Facility</a></li>
+          <li><a href="certifications.html">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="ftr-contact">
+        <h4>Contact</h4>
+        <p><a href="tel:+923002640416">+92 300 2640416</a></p>
+        <p><a href="mailto:info@mnsseafood.com">info@mnsseafood.com</a></p>
+      </div>
+    </div>
+    <div class="ftr-btm"><span>© 2026 MNS Seafood</span><span><a href="index.html">Back to home</a></span></div>
+  </div>
+</footer>
+
+<script>
+const $=(s,c)=>(c||document).querySelector(s),$$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+const hdr=$('#hdr');const onScroll=()=>hdr.classList.toggle('stuck',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const mnav=$('#mnav'),burger=$('#burger');
+const setNav=o=>{mnav.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':'';};
+burger.addEventListener('click',()=>setNav(true));$('#mnavClose').addEventListener('click',()=>setNav(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false);});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.1});$$('.rv').forEach(e=>io.observe(e));}else $$('.rv').forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>
